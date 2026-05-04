@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinoth Kumar Bhojan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF8F4;
+    --ink: #1A1916;
+    --muted: #6B6860;
+    --accent: #2E5D4B;
+    --line: #E2DDD6;
+    --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  section { padding: 6rem 2rem; max-width: 860px; margin: 0 auto; }
+  #hero {
+    padding-top: 140px;
+    padding-bottom: 5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 7vw, 62px);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .hero-bio {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.65rem 1.6rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+    transition: opacity 0.2s;
+  }
+  .hero-cta:hover { opacity: 0.85; }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  #about p {
+    font-size: 15.5px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 640px;
+    margin-bottom: 1rem;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .about-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+  }
+  .about-card-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .about-card-value {
+    font-size: 14.5px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .skill-group {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+  .skill-group-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 12.5px;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  .projects-list { display: flex; flex-direction: column; gap: 1px; }
+  .project-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    transition: border-color 0.2s;
+    margin-bottom: 1rem;
+  }
+  .project-item:hover { border-color: var(--accent); }
+  .project-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--line);
+    line-height: 1;
+    min-width: 32px;
+  }
+  .project-body { flex: 1; }
+  .project-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .project-date {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-top: 0.2rem;
+  }
+
+  #contact {
+    border-top: 1px solid var(--line);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .contact-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+  }
+  .contact-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .contact-value {
+    font-size: 14.5px;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+  }
+  a.contact-value:hover { color: var(--accent); }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Vinoth Kumar Bhojan</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <p class="eyebrow">Available for opportunities</p>
+  <h1>Commerce &amp;<br>Automotive<br>Professional</h1>
+  <p class="hero-bio">Experienced retail and automotive technician with a passion for quality service, customer relations, and hands-on technical problem solving.</p>
+  <a href="#contact" class="hero-cta">Get in touch</a>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Versatile professional with experience spanning retail commerce and automotive mechanics. Known for strong customer-facing skills, quick learning, and precision in technical tasks.</p>
+  <p>Currently pursuing a CAP MVTR (Heavy Vehicle Mechanic) certification at AFTRAL, building on years of hands-on garage experience in Bangalore, India.</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-card-label">Location</div>
+      <div class="about-card-value">Saint-Cyr-l'École, France</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Languages</div>
+      <div class="about-card-value">French (intermediate) · English (fluent)</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Education</div>
+      <div class="about-card-value">Bachelor's (Bac+3) · CAP MVTR in progress</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Interests</div>
+      <div class="about-card-value">Cinema · Television · Cooking</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Customer &amp; Commerce</div>
+      <div class="skill-tags">
+        <span class="tag">Customer service</span>
+        <span class="tag">Client reception</span>
+        <span class="tag">Cash handling</span>
+        <span class="tag">Access control</span>
+        <span class="tag">Sales &amp; advice</span>
+        <span class="tag">Flow management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Automotive Mechanics</div>
+      <div class="skill-tags">
+        <span class="tag">Engine repair</span>
+        <span class="tag">Transmission</span>
+        <span class="tag">Brakes &amp; suspension</span>
+        <span class="tag">Electrical systems</span>
+        <span class="tag">A/C repair</span>
+        <span class="tag">Diagnostic tools</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Technical</div>
+      <div class="skill-tags">
+        <span class="tag">OBD diagnostics</span>
+        <span class="tag">Parts sourcing</span>
+        <span class="tag">Tool maintenance</span>
+        <span class="tag">Multi-brand vehicles</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Fast learner</span>
+        <span class="tag">Manual dexterity</span>
+        <span class="tag">Reliability</span>
+        <span class="tag">Team work</span>
+        <span class="tag">Attention to detail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="projects">
+  <h2>Experience</h2>
+  <div class="projects-list">
+    <div class="project-item">
+      <div class="project-num">01</div>
+      <div class="project-body">
+        <div class="project-title">Retail Commerce Employee</div>
+        <div class="project-desc">Managed customer reception, access control, and sales in a high-traffic environment. Provided product advice and handled payment processing.</div>
+        <div class="project-date">2019 – 2022</div>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="project-num">02</div>
+      <div class="project-body">
+        <div class="project-title">Automotive Mechanic — Multi-brand Garage</div>
+        <div class="project-desc">Carried out repairs and maintenance across all vehicle brands in Bangalore. Performed mechanical and electronic diagnostics, managed spare parts sourcing, and advised clients on vehicle upkeep.</div>
+        <div class="project-date">Jun 2015 – Aug 2017 · Bangalore, India</div>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="project-num">03</div>
+      <div class="project-body">
+        <div class="project-title">CAP MVTR — Heavy Vehicle Mechanic Certification</div>
+        <div class="project-desc">Currently enrolled at AFTRAL, training as a certified heavy vehicle mechanic (Mécanicien Véhicule Transport Routier). Expanding technical expertise to road transport vehicles.</div>
+        <div class="project-date">March 2025 – present · AFTRAL, France</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <a href="mailto:vinothkumar.bh@icloud.com" class="contact-value">vinothkumar.bh@icloud.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Phone</div>
+      <a href="tel:+33783777523" class="contact-value">07 83 77 75 23</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Location</div>
+      <span class="contact-value">3 Rue Jean Catelas, 78210 Saint-Cyr-l'École</span>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Also reachable at</div>
+      <a href="tel:+33766891181" class="contact-value">07 66 89 11 81</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Vinoth Kumar Bhojan · All rights reserved
+</footer>
+
+</body>
+</html>
